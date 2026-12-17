@@ -8,7 +8,7 @@ export default function Results() {
     <section id="resultados" className="px-6 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading tag="Resultados" title="Antes e depois de pacientes da clínica" />
+          <SectionHeading title="Antes e depois de pacientes da clínica" />
           <a
             href={site.instagram.url}
             target="_blank"

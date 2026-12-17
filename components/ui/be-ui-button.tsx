@@ -27,11 +27,11 @@ const variantClass: Record<ButtonVariant, string> = {
   light: "bg-white text-brand-dark hover:bg-brand-soft group-hover:bg-brand-soft",
   secondary: "bg-brand-mist text-ink/80 hover:text-brand",
   inverse: "bg-brand-dark/60 text-white hover:bg-white hover:text-brand-dark",
-  whatsapp: "bg-[#25D366] text-white hover:bg-[#1fb857]",
+  whatsapp: "bg-[#128C7E] text-white hover:bg-[#0E7A6E]",
 };
 
 const sizeClass: Record<ButtonSize, string> = {
-  md: "min-h-11 px-5",
+  md: "min-h-11 px-5 big-text:px-3",
   icon: "size-11",
 };
 
@@ -50,7 +50,7 @@ export function Button({
   const face = cn("flex items-center justify-center rounded-lg", variantClass[variant]);
   const classes = arrow
     ? cn("group inline-flex items-stretch gap-1 text-sm font-medium", pressClass, className)
-    : cn("inline-flex text-sm font-medium", pressClass, face, sizeClass[size], className);
+    : cn("text-sm font-medium", pressClass, face, "inline-flex", sizeClass[size], className);
   const content = arrow ? (
     <>
       <span className={cn(face, sizeClass.md, "transition-colors")}>{children}</span>

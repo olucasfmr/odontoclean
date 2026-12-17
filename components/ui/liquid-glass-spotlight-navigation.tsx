@@ -303,7 +303,8 @@ const styles = `
   .lgs-fx { display: none; }
   .lgs-marker { background: none; box-shadow: none; border: 2px solid Highlight; }
   .lgs-marker::after { background: Highlight; }
-  .lgs-link { color: LinkText; }
+  .lgs-link, .lgs-link[aria-current] { color: LinkText; }
+  .lgs-link:focus-visible { outline-color: Highlight; }
   .lgs-divider { background: CanvasText; }
 }
 `;

@@ -2,7 +2,6 @@ import { MapPin } from "lucide-react";
 import Image from "next/image";
 import { nav, site, treatments } from "@/lib/site";
 import { InstagramIcon, WhatsAppIcon } from "./shared";
-import { Button } from "./ui/be-ui-button";
 import { FooterSection4, type FooterColumn, type FooterSocial } from "./ui/footer-section-4";
 
 const socials: FooterSocial[] = [
@@ -38,22 +37,13 @@ export default function Footer() {
         logo={
           <div className="flex items-center gap-3 brightness-0 invert">
             <Image src="/logo/simbolo.png" alt="" width={380} height={340} className="h-9 w-auto" />
-            <Image src="/logo/wordmark.png" alt="Odontoclean" width={670} height={90} className="h-4 w-auto" />
+            <Image src="/logo/wordmark.png" alt="Odontoclean" width={670} height={90} className="h-4 w-auto min-w-0 object-contain" />
           </div>
         }
         title={site.tagline}
         copyright="© Odontoclean · Lauro de Freitas, Bahia"
         socials={socials}
         columns={columns}
-        cta={{
-          title: "Agende sua avaliação",
-          text: "Fale com a recepção e combine o melhor dia para a sua consulta.",
-          action: (
-            <Button arrow href={site.whatsapp.url} external>
-              Agendar pelo WhatsApp
-            </Button>
-          ),
-        }}
       />
     </footer>
   );

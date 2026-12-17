@@ -58,25 +58,15 @@ export function Placeholder({ label, className = "", tone = "light" }: Placehold
   );
 }
 
-export function Tag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block rounded-md border border-ink/40 px-2.5 py-1 text-xs font-medium tracking-wide uppercase">
-      {children}
-    </span>
-  );
-}
-
 interface SectionHeadingProps {
-  tag: string;
   title: string;
   children?: ReactNode;
 }
 
-export function SectionHeading({ tag, title, children }: SectionHeadingProps) {
+export function SectionHeading({ title, children }: SectionHeadingProps) {
   return (
     <div className="max-w-2xl">
-      <Tag>{tag}</Tag>
-      <h2 className="mt-4 text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">{title}</h2>
+      <h2 className="text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">{title}</h2>
       {children && <p className="mt-4 leading-relaxed text-pretty text-neutral-600">{children}</p>}
     </div>
   );

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { ArrowIcon } from "./shared";
 
 const cards = [
-  { title: "Implantes dentários", subtitle: "Reposição permanente de dentes", image: "/imagens/implante3d-recorte.png", width: 935, height: 905, position: "-right-[20%] w-[92%] -translate-y-[17%]", dark: true },
-  { title: "Ortodontia", subtitle: "Aparelhos e alinhadores", image: "/imagens/arcada-azul-recorte.png", width: 1301, height: 770, position: "-right-[14%] w-full -translate-y-[36%]", dark: false },
+  { href: "#implantes", title: "Implantes dentários", subtitle: "Para repor dentes perdidos", image: "/imagens/implante3d-recorte.png", width: 935, height: 905, position: "-right-[20%] w-[92%] -translate-y-[17%]", dark: true },
+  { href: "#ortodontia", title: "Ortodontia", subtitle: "Aparelhos e alinhadores", image: "/imagens/arcada-azul-recorte.png", width: 1301, height: 770, position: "-right-[14%] w-full -translate-y-[36%]", dark: false },
 ];
 
 export default function Hero() {
@@ -17,6 +16,7 @@ export default function Hero() {
             alt="Dentista conversando com uma paciente no consultório"
             fill
             preload
+            fetchPriority="high"
             sizes="(min-width: 1024px) 72vw, 100vw"
             className="animate-settle object-cover object-[25%_50%] grayscale lg:object-center"
           />
@@ -43,11 +43,11 @@ export default function Hero() {
             </h1>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:max-w-[620px] lg:min-w-0 lg:flex-1">
+          <div className="grid grid-cols-2 gap-3 big-text:grid-cols-1 lg:max-w-[620px] lg:min-w-0 lg:flex-1">
             {cards.map((card, i) => (
               <a
                 key={card.title}
-                href="#tratamentos"
+                href={card.href}
                 // Os cards acompanham o título: entram depois e sobem menos.
                 style={{ animationDelay: `${120 + i * 80}ms` }}
                 className={`group animate-rise [--rise:10px] transition-[scale] duration-[160ms] ease-out [-webkit-tap-highlight-color:transparent] active:scale-[0.98] motion-reduce:active:scale-100 relative flex min-h-[275px] flex-col justify-end overflow-hidden rounded-xl p-4 sm:min-h-[250px] lg:min-h-[275px] xl:min-h-[250px] sm:p-5 ${
@@ -62,11 +62,10 @@ export default function Hero() {
                   sizes="(min-width: 1024px) 310px, 48vw"
                   className={`absolute top-0 h-auto max-w-none transition-[scale,rotate] duration-300 ease-out group-hover:scale-105 group-hover:rotate-2 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${card.position}`}
                 />
+                {/* Escurece a base do cartão: o texto passa sobre o implante e a foto. */}
+                {card.dark && <span className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-ink from-40% to-transparent" aria-hidden="true" />}
                 <p className="relative text-lg font-medium sm:text-xl lg:text-lg xl:text-xl">{card.title}</p>
-                <p className={`relative mt-1 text-xs ${card.dark ? "text-white/70" : "text-ink/80"}`}>{card.subtitle}</p>
-                <span className="relative mt-5 flex size-9 items-center justify-center rounded-lg bg-brand-dark text-white transition-colors group-hover:bg-brand">
-                  <ArrowIcon />
-                </span>
+                <p className={`relative mt-1 text-xs ${card.dark ? "text-white/90" : "text-ink/80"}`}>{card.subtitle}</p>
               </a>
             ))}
           </div>

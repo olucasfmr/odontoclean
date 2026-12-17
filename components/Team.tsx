@@ -5,9 +5,9 @@ import { SectionHeading } from "./shared";
 export default function Team() {
   return (
     <section id="equipe" className="px-6 py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <SectionHeading tag="Equipe" title="Quem cuida do seu sorriso">
-          Da recepção ao procedimento, você é recebido com atenção e tem espaço para tirar todas as dúvidas.
+      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 lg:grid-cols-[1fr_1.4fr]">
+        <SectionHeading title="Quem vai atender você">
+          Ficou com dúvida? Pergunte na recepção ou durante a consulta.
         </SectionHeading>
         <figure>
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
@@ -15,7 +15,7 @@ export default function Team() {
               src="/imagens/Equipe-2.png"
               alt="Três profissionais de odontologia sorrindo em um consultório"
               fill
-              sizes="(min-width: 1024px) 660px, 100vw"
+              sizes="(min-width: 1024px) 660px, (min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
           </div>

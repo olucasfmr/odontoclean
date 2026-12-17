@@ -39,10 +39,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 px-2 pt-2 pb-2 backdrop-blur sm:px-4 xl:bg-white xl:backdrop-blur-none">
-      <div className="flex h-14 gap-1.5">
-        <a href="#inicio" className="flex shrink-0 items-center gap-2 rounded-xl bg-[#cbd9f8] px-4 max-[359px]:px-2.5 sm:w-56 xl:w-44 2xl:w-56">
-          <Image src="/logo/simbolo.png" alt="" width={380} height={340} className="h-7 w-auto" preload />
-          <Image src="/logo/wordmark.png" alt="Odontoclean" width={670} height={90} className="h-3.5 w-auto max-[359px]:h-3" preload />
+      <div className="flex h-14 gap-1.5 big-text:gap-1">
+        <a href="#inicio" className="flex min-w-0 items-center gap-2 rounded-xl bg-[#cbd9f8] px-4 max-[359px]:px-2.5 big-text:px-2 sm:w-56 sm:shrink-0 xl:w-44 2xl:w-56">
+          <Image src="/logo/simbolo.png" alt="" width={380} height={340} className="h-7 w-auto shrink-0" preload />
+          <Image src="/logo/wordmark.png" alt="Odontoclean" width={670} height={90} className="h-3.5 w-auto min-w-0 object-contain max-[359px]:h-3 big-text:hidden" preload />
         </a>
 
         <div className="hidden min-w-0 flex-1 xl:block">
@@ -79,7 +79,7 @@ export default function Header() {
         >
           <PhoneIcon />
         </Button>
-        <Button href={site.whatsapp.url} external className="rounded-xl px-4 text-[13px] whitespace-nowrap max-[359px]:px-3 sm:px-6">
+        <Button href={site.whatsapp.url} external className="shrink-0 rounded-xl px-4 text-[0.8125rem] whitespace-nowrap max-[359px]:px-3 big-text:px-2 sm:px-6">
           Agendar<span className="hidden sm:inline">&nbsp;avaliação</span>
         </Button>
 
@@ -91,11 +91,12 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
-          className="size-14 shrink-0 rounded-xl xl:hidden"
+          className="size-14 shrink-0 gap-2 rounded-xl text-[0.8125rem] big-text:w-11 sm:w-auto sm:px-4 xl:hidden"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /> : <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />}
           </svg>
+          <span className="hidden sm:inline">Menu</span>
         </Button>
       </div>
 

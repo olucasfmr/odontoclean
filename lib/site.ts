@@ -13,7 +13,8 @@ export function whatsappUrl(treatment?: string) {
 
 export const site = {
   name: "Odontoclean",
-  tagline: "Odontologia especializada em Lauro de Freitas",
+  tagline: "Dentista no Centro de Lauro de Freitas",
+  // Fonte: Instagram da clínica ("+9 anos").
   yearsActive: "9",
   whatsapp: {
     display: "(71) 99720-3836",
@@ -27,10 +28,10 @@ export const site = {
     zip: "42702-710",
     reference: "Próximo ao Bradesco do Centro",
   },
-  // Placeholder: confirmar horários completos com a clínica (Google mostra fechamento às 17h).
+  // Sem `time`, o site convida a consultar pelo WhatsApp. Sábado: aguardando a clínica confirmar.
   hours: [
     { days: "Segunda a sexta", time: "08h às 17h" },
-    { days: "Sábado", time: "A confirmar" },
+    { days: "Sábado", time: null },
   ],
   maps: {
     url: "https://maps.app.goo.gl/YUPJcA1euEriE6AWA",
@@ -51,13 +52,14 @@ export const nav = [
   { label: "Contato", href: "#contato", icon: MapPin },
 ];
 
+// Os dois primeiros aparecem em destaque na seção de tratamentos.
 export const treatments = [
-  { id: "implantes", title: "Implantes dentários", image: "/imagens/radiografia.png", alt: "Dentista mostrando uma radiografia panorâmica ao paciente", summary: "Substituição permanente de dentes perdidos, com aparência e mastigação naturais." },
-  { id: "estetica-dental", title: "Estética dental", image: "/imagens/estetica-dental.png", alt: "Paciente sorrindo diante do espelho enquanto a dentista mostra uma escala de cores de dentes", summary: "Clareamento, lentes e facetas para um sorriso mais harmônico." },
-  { id: "proteses", title: "Próteses", image: "/imagens/Consulta-2.png", alt: "Dentista explicando o tratamento com um modelo de arcada", summary: "Próteses fixas e removíveis feitas sob medida para o seu sorriso." },
+  { id: "implantes", title: "Implantes dentários", image: "/imagens/radiografia.png", alt: "Dentista mostrando uma radiografia panorâmica ao paciente", summary: "Repõem dentes perdidos com um pino fixado no osso." },
   { id: "ortodontia", title: "Ortodontia", image: "/imagens/Consulta-3.png", alt: "Dentista mostrando o escaneamento 3D da arcada na tela", summary: "Aparelhos fixos e alinhadores para corrigir a posição dos dentes." },
+  { id: "estetica-dental", title: "Estética dental", image: "/imagens/estetica-dental.png", alt: "Paciente sorrindo diante do espelho enquanto a dentista mostra uma escala de cores de dentes", summary: "Clareamento, lentes de contato dental e facetas." },
+  { id: "proteses", title: "Próteses", image: "/imagens/Consulta-2.png", alt: "Dentista explicando o tratamento com um modelo de arcada", summary: "Próteses fixas e removíveis, feitas sob medida." },
   { id: "clinica-geral", title: "Clínica geral", image: "/imagens/Exame-2.png", alt: "Dentista examinando uma paciente", summary: "Limpeza, restaurações e check-ups para manter a saúde bucal em dia." },
-  { id: "cirurgias", title: "Cirurgias", image: "/imagens/Exame.jpg", alt: "Dentista e auxiliar atendendo um paciente", summary: "Extração de siso e outros procedimentos com cuidado e sem pressa." },
+  { id: "cirurgias", title: "Cirurgias", image: "/imagens/Exame.jpg", alt: "Dentista e auxiliar atendendo um paciente", summary: "Extração de siso e outros procedimentos cirúrgicos." },
 ];
 
 // Avaliações reais copiadas do Google Maps (dez/2026). Adicione mais conforme quiser.

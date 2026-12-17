@@ -40,13 +40,12 @@ interface FooterSection4Props {
   copyright: string;
   socials: FooterSocial[];
   columns: FooterColumn[];
-  cta: { title: string; text: string; action: ReactNode };
 }
 
 const linkProps = ({ href, external }: FooterLink) =>
   external ? { href, target: "_blank", rel: "noopener noreferrer" } : { href };
 
-export function FooterSection4({ logo, title, copyright, socials, columns, cta }: FooterSection4Props) {
+export function FooterSection4({ logo, title, copyright, socials, columns }: FooterSection4Props) {
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
@@ -81,19 +80,19 @@ export function FooterSection4({ logo, title, copyright, socials, columns, cta }
         </motion.div>
 
         <motion.div
-          className="flex flex-col justify-between gap-12 rounded-2xl border border-border bg-background p-6 sm:p-10 lg:w-2/3"
+          className="rounded-2xl border border-border bg-background p-6 sm:p-10 lg:w-2/3"
           variants={linksVariants}
         >
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[0.8fr_1fr_1.3fr]">
+          <div className="grid grid-cols-2 big-text:grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-[0.8fr_1fr_1.3fr]">
             {columns.map((column) => (
-              <nav key={column.title} aria-label={`Rodapé: ${column.title}`} className="last:max-md:col-span-2">
+              <nav key={column.title} aria-label={`Rodapé: ${column.title}`} className="last:max-md:col-span-full">
                 <p className="font-medium">{column.title}</p>
                 <ul className="mt-2 text-sm text-muted-foreground lg:mt-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
                         {...linkProps(link)}
-                        className="inline-flex min-h-11 items-center transition-[color,translate] duration-150 ease-out hover:translate-x-0.5 hover:text-brand active:text-brand motion-reduce:hover:translate-x-0 lg:min-h-8"
+                        className="inline-flex min-h-11 items-center transition-[color,translate] duration-150 ease-out hover:translate-x-0.5 hover:text-brand active:text-brand motion-reduce:hover:translate-x-0 pointer-fine:min-h-8"
                       >
                         {link.label}
                       </a>
@@ -103,14 +102,6 @@ export function FooterSection4({ logo, title, copyright, socials, columns, cta }
                 {column.note && <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{column.note}</div>}
               </nav>
             ))}
-          </div>
-
-          <div className="flex flex-col items-start gap-5 border-t border-border pt-8 xl:flex-row xl:items-center xl:gap-12">
-            <div>
-              <p className="font-medium">{cta.title}</p>
-              <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">{cta.text}</p>
-            </div>
-            {cta.action}
           </div>
         </motion.div>
       </motion.div>

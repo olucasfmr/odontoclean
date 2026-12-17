@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Celular com a fonte do navegador aumentada: 19.9rem fica abaixo dos celulares de 320px com a fonte normal. */
+@custom-variant big-text (@media (width < 19.9rem));
+
 @theme inline {
   --font-sans: var(--font-inter);
 }
