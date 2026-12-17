@@ -1,7 +1,15 @@
+import { HeartHandshake, House, MapPin, Smile, Star, Toothbrush, Users } from "lucide-react";
+
 // Dados da clínica usados em todo o site. Itens marcados "placeholder" ainda precisam ser confirmados.
 
 const whatsappNumber = "5571997203836";
-const whatsappMessage = "Olá! Gostaria de agendar uma avaliação na Odontoclean.";
+
+/** Link do WhatsApp com a mensagem pronta. Com `treatment`, a recepção já sabe o assunto. */
+export function whatsappUrl(treatment?: string) {
+  const subject = treatment ? ` sobre ${treatment.toLowerCase()}` : "";
+  const message = `Olá! Gostaria de agendar uma avaliação${subject} na Odontoclean.`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const site = {
   name: "Odontoclean",
@@ -9,7 +17,7 @@ export const site = {
   yearsActive: "9",
   whatsapp: {
     display: "(71) 99720-3836",
-    url: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
+    url: whatsappUrl(),
   },
   phone: { display: "(71) 3027-2056", url: "tel:+557130272056" },
   instagram: { handle: "@odontocleanlauro", url: "https://www.instagram.com/odontocleanlauro/" },
@@ -26,28 +34,30 @@ export const site = {
   ],
   maps: {
     url: "https://maps.app.goo.gl/YUPJcA1euEriE6AWA",
-    embed: "https://www.google.com/maps?q=Odontoclean+Lauro+de+Freitas&ll=-12.8968139,-38.3243995&z=16&output=embed",
+    latitude: -12.8968139,
+    longitude: -38.3243995,
   },
   rating: { value: "4,8", count: 236 },
 };
 
+// A ordem segue a das seções na página: o menu usa isso para marcar a seção atual.
 export const nav = [
-  { label: "Início", href: "#inicio" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Tratamentos", href: "#tratamentos" },
-  { label: "Resultados", href: "#resultados" },
-  { label: "Avaliações", href: "#avaliacoes" },
-  { label: "Equipe", href: "#equipe" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "#inicio", icon: House },
+  { label: "Sobre", href: "#sobre", icon: HeartHandshake },
+  { label: "Tratamentos", href: "#tratamentos", icon: Toothbrush },
+  { label: "Resultados", href: "#resultados", icon: Smile },
+  { label: "Avaliações", href: "#avaliacoes", icon: Star },
+  { label: "Equipe", href: "#equipe", icon: Users },
+  { label: "Contato", href: "#contato", icon: MapPin },
 ];
 
 export const treatments = [
-  { title: "Implantes dentários", image: "/imagens/radiografia.png", alt: "Dentista mostrando uma radiografia panorâmica ao paciente", summary: "Substituição permanente de dentes perdidos, com aparência e mastigação naturais." },
-  { title: "Estética dental", summary: "Clareamento, lentes e facetas para um sorriso mais harmônico." },
-  { title: "Próteses", image: "/imagens/Consulta-2.png", alt: "Dentista explicando o tratamento com um modelo de arcada", summary: "Próteses fixas e removíveis feitas sob medida para o seu sorriso." },
-  { title: "Ortodontia", image: "/imagens/Consulta-3.png", alt: "Dentista mostrando o escaneamento 3D da arcada na tela", summary: "Aparelhos fixos e alinhadores para corrigir a posição dos dentes." },
-  { title: "Clínica geral", image: "/imagens/Exame-2.png", alt: "Dentista examinando uma paciente", summary: "Limpeza, restaurações e check-ups para manter a saúde bucal em dia." },
-  { title: "Cirurgias", image: "/imagens/Exame.jpg", alt: "Dentista e auxiliar atendendo um paciente", summary: "Extração de siso e outros procedimentos com cuidado e sem pressa." },
+  { id: "implantes", title: "Implantes dentários", image: "/imagens/radiografia.png", alt: "Dentista mostrando uma radiografia panorâmica ao paciente", summary: "Substituição permanente de dentes perdidos, com aparência e mastigação naturais." },
+  { id: "estetica-dental", title: "Estética dental", image: "/imagens/estetica-dental.png", alt: "Paciente sorrindo diante do espelho enquanto a dentista mostra uma escala de cores de dentes", summary: "Clareamento, lentes e facetas para um sorriso mais harmônico." },
+  { id: "proteses", title: "Próteses", image: "/imagens/Consulta-2.png", alt: "Dentista explicando o tratamento com um modelo de arcada", summary: "Próteses fixas e removíveis feitas sob medida para o seu sorriso." },
+  { id: "ortodontia", title: "Ortodontia", image: "/imagens/Consulta-3.png", alt: "Dentista mostrando o escaneamento 3D da arcada na tela", summary: "Aparelhos fixos e alinhadores para corrigir a posição dos dentes." },
+  { id: "clinica-geral", title: "Clínica geral", image: "/imagens/Exame-2.png", alt: "Dentista examinando uma paciente", summary: "Limpeza, restaurações e check-ups para manter a saúde bucal em dia." },
+  { id: "cirurgias", title: "Cirurgias", image: "/imagens/Exame.jpg", alt: "Dentista e auxiliar atendendo um paciente", summary: "Extração de siso e outros procedimentos com cuidado e sem pressa." },
 ];
 
 // Avaliações reais copiadas do Google Maps (dez/2026). Adicione mais conforme quiser.

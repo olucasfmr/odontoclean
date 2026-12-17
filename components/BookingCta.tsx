@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { CtaLink } from "./ui";
+import { Button } from "./ui/be-ui-button";
 
 export default function BookingCta() {
   return (
@@ -15,9 +15,9 @@ export default function BookingCta() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <CtaLink href={site.whatsapp.url} external>
+            <Button arrow href={site.whatsapp.url} external>
               Agendar pelo WhatsApp
-            </CtaLink>
+            </Button>
             <a
               href={site.phone.url}
               className="inline-flex min-h-11 items-center text-sm font-medium text-brand-dark underline-offset-4 hover:underline"

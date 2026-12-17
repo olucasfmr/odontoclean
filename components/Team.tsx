@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { SectionHeading } from "./ui";
+import { SectionHeading } from "./shared";
 
 // Foto ilustrativa: trocar por cards com nome, cargo e CRO quando houver fotos da equipe real.
 export default function Team() {
   return (
-    <section id="equipe" className="scroll-mt-20 px-6 py-16 md:py-20">
+    <section id="equipe" className="px-6 py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading tag="Equipe" title="Quem cuida do seu sorriso">
           Da recepção ao procedimento, você é recebido com atenção e tem espaço para tirar todas as dúvidas.

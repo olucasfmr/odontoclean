@@ -7,7 +7,7 @@ export default function InsuranceStrip() {
         {insurers.map((name, i) => (
           <li
             key={i}
-            className="flex h-12 items-center justify-center rounded-md border border-dashed border-brand-dark/25 text-xs font-medium tracking-wide text-brand-dark/75 uppercase"
+            className="flex min-h-12 items-center justify-center px-2 py-1.5 text-center rounded-md border border-dashed border-brand-dark/25 text-xs font-medium tracking-wide text-brand-dark/75 uppercase"
           >
             {name}
           </li>

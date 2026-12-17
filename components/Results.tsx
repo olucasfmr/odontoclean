@@ -1,11 +1,11 @@
 import { site } from "@/lib/site";
-import { Placeholder, SectionHeading } from "./ui";
+import { Placeholder, SectionHeading } from "./shared";
 
 const cases = ["Lentes de contato dental", "Implante unitário", "Clareamento", "Prótese protocolo"];
 
 export default function Results() {
   return (
-    <section id="resultados" className="scroll-mt-20 px-6 py-16 md:py-20">
+    <section id="resultados" className="px-6 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading tag="Resultados" title="Antes e depois de pacientes da clínica" />

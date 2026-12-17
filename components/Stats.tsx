@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 
-function StatCard({ label, value, className }) {
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  className: string;
+}
+
+function StatCard({ label, value, className }: StatCardProps) {
   return (
     <div className={`flex aspect-square flex-col justify-between rounded-xl p-4 ${className}`}>
       <p className="max-w-[16ch] text-[13px] leading-snug">{label}</p>
@@ -13,7 +19,7 @@ function StatCard({ label, value, className }) {
 export default function Stats() {
   return (
     <section aria-label="A Odontoclean em números" className="mx-auto max-w-5xl px-6 pt-8 pb-20">
-      <div className="grid items-center gap-8 md:grid-cols-[1fr_1.15fr]">
+      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_1.15fr]">
         <div className="grid grid-cols-2 gap-2 sm:max-w-md">
           <StatCard label="Anos transformando sorrisos em Lauro de Freitas" value={`+${site.yearsActive}`} className="bg-brand-dark text-white" />
           <StatCard label="Nota média dos pacientes no Google" value={site.rating.value} className="bg-brand-soft text-ink" />
@@ -34,7 +40,7 @@ export default function Stats() {
           width={1280}
           height={1024}
           sizes="(min-width: 1024px) 620px, (min-width: 768px) 55vw, 100vw"
-          className="h-auto w-full brightness-[1.03] mask-t-from-75% mask-b-from-75% mask-l-from-65% xl:w-[calc(100%+6rem)] xl:max-w-none"
+          className="h-auto w-full brightness-[1.03] mask-t-from-75% mask-b-from-75% mask-l-from-65% mask-r-from-65% xl:w-[calc(100%+6rem)] xl:max-w-none"
         />
       </div>
     </section>

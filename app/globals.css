@@ -10,10 +10,56 @@
   --color-brand-soft: #a9c1f4;
   --color-brand-mist: #e7eefc;
   --color-ink: #141414;
+  /* Curva única do site: substitui a `ease-out` padrão do Tailwind. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Tokens do shadcn/ui, apontando para as cores da marca */
+:root {
+  --background: #fff;
+  --foreground: var(--color-ink);
+  --card: #fff;
+  --card-foreground: var(--color-ink);
+  --popover: #fff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand-dark);
+  --primary-foreground: #fff;
+  --secondary: var(--color-brand-mist);
+  --secondary-foreground: var(--color-brand-dark);
+  --muted: var(--color-brand-mist);
+  --muted-foreground: #525252;
+  --accent: var(--color-brand-soft);
+  --accent-foreground: var(--color-ink);
+  --destructive: #b91c1c;
+  --border: #d5dff5;
+  --input: #d5dff5;
+  --ring: var(--color-brand);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Espaço do cabeçalho fixo: vale para links internos e para o foco do teclado. */
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -39,12 +85,12 @@ body {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(var(--rise, 16px));
   }
 }
 
 .animate-rise {
-  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: rise 0.6s var(--ease-out) backwards;
 }
 
 @keyframes settle {
@@ -54,25 +100,13 @@ body {
 }
 
 .animate-settle {
-  animation: settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: settle 1.2s var(--ease-out) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .animate-rise {
+    --rise: 0px !important;
   }
-  .animate-marquee,
-  .animate-rise,
   .animate-settle {
     animation: none;
   }

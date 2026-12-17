@@ -22,7 +22,7 @@ export default function Home() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo" tabIndex={-1} className="scroll-mt-20 outline-none">
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />
         <InsuranceStrip />
         <About />

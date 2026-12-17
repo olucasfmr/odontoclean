@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { ArrowIcon } from "./ui";
+import { ArrowIcon } from "./shared";
 
 const cards = [
   { title: "Implantes dentários", subtitle: "Reposição permanente de dentes", image: "/imagens/implante3d-recorte.png", width: 935, height: 905, position: "-right-[20%] w-[92%] -translate-y-[17%]", dark: true },
@@ -9,7 +9,7 @@ const cards = [
 
 export default function Hero() {
   return (
-    <section id="inicio" className="scroll-mt-20 px-2 sm:px-4">
+    <section id="inicio" className="px-2 sm:px-4">
       <div className="relative on-dark overflow-hidden rounded-2xl bg-ink text-white lg:min-h-[640px]">
         <div className="absolute inset-y-0 right-0 w-full lg:w-[72%]">
           <Image
@@ -34,7 +34,7 @@ export default function Hero() {
                 {site.whatsapp.display}
               </a>
             </div>
-            <h1 className="mt-3 text-5xl leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[clamp(3.5rem,6.1vw,5.5rem)] lg:whitespace-nowrap">
+            <h1 className="mt-3 text-[min(3rem,calc((100vw-4rem)/7.6))] leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[clamp(3.5rem,6.1vw,5.5rem)] lg:whitespace-nowrap">
               Sorrisos
               <br />
               saudáveis
@@ -48,8 +48,9 @@ export default function Hero() {
               <a
                 key={card.title}
                 href="#tratamentos"
+                // Os cards acompanham o título: entram depois e sobem menos.
                 style={{ animationDelay: `${120 + i * 80}ms` }}
-                className={`group animate-rise relative flex min-h-[275px] flex-col justify-end overflow-hidden rounded-xl p-4 sm:min-h-[250px] lg:min-h-[275px] xl:min-h-[250px] sm:p-5 ${
+                className={`group animate-rise [--rise:10px] transition-[scale] duration-[160ms] ease-out [-webkit-tap-highlight-color:transparent] active:scale-[0.98] motion-reduce:active:scale-100 relative flex min-h-[275px] flex-col justify-end overflow-hidden rounded-xl p-4 sm:min-h-[250px] lg:min-h-[275px] xl:min-h-[250px] sm:p-5 ${
                   card.dark ? "border border-white/15 bg-white/10 backdrop-blur" : "bg-brand-soft text-ink"
                 }`}
               >
@@ -59,7 +60,7 @@ export default function Hero() {
                   width={card.width}
                   height={card.height}
                   sizes="(min-width: 1024px) 310px, 48vw"
-                  className={`absolute top-0 h-auto max-w-none transition-[scale,rotate] duration-500 ease-out group-hover:scale-105 group-hover:rotate-2 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${card.position}`}
+                  className={`absolute top-0 h-auto max-w-none transition-[scale,rotate] duration-300 ease-out group-hover:scale-105 group-hover:rotate-2 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0 ${card.position}`}
                 />
                 <p className="relative text-lg font-medium sm:text-xl lg:text-lg xl:text-xl">{card.title}</p>
                 <p className={`relative mt-1 text-xs ${card.dark ? "text-white/70" : "text-ink/80"}`}>{card.subtitle}</p>

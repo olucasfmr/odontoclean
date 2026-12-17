@@ -1,9 +1,11 @@
 import { site } from "@/lib/site";
-import { CtaLink, SectionHeading } from "./ui";
+import { SectionHeading } from "./shared";
+import { Button } from "./ui/be-ui-button";
+import { LocationMap } from "./ui/expanded-map";
 
 export default function Location() {
   return (
-    <section id="contato" className="scroll-mt-20 px-6 pb-20">
+    <section id="contato" className="px-6 pb-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <SectionHeading tag="Localização" title="Estamos no Centro de Lauro de Freitas" />
@@ -43,18 +45,17 @@ export default function Location() {
             </div>
           </dl>
           <div className="mt-8">
-            <CtaLink href={site.maps.url} external>
+            <Button arrow href={site.maps.url} external>
               Abrir no Google Maps
-            </CtaLink>
+            </Button>
           </div>
         </div>
 
-        <iframe
-          title="Mapa da Odontoclean em Lauro de Freitas"
-          src={site.maps.embed}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="min-h-[380px] w-full rounded-2xl border-0 bg-brand-mist"
+        <LocationMap
+          location={site.address.street}
+          latitude={site.maps.latitude}
+          longitude={site.maps.longitude}
+          defaultExpanded
         />
       </div>
     </section>

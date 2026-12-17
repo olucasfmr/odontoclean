@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import Marquee from "./Marquee";
-import { CtaLink, Tag } from "./ui";
+import { Tag } from "./shared";
+import { Button } from "./ui/be-ui-button";
 
 export default function About() {
   return (
-    <section id="sobre" className="scroll-mt-20 overflow-hidden py-16">
+    <section id="sobre" className="py-16">
       <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 md:grid-cols-[1fr_1.15fr]">
-        {/* multiply elimina o fundo branco do PNG e deixa o texto rolante aparecer através do dente */}
-        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[280px] mix-blend-multiply md:-mb-44 md:max-w-[400px]">
+        <div className="mx-auto w-full max-w-[280px] md:max-w-[400px]">
           <Image
             src="/imagens/dente-azul.png"
             alt="Ilustração de um dente molar azul translúcido"
@@ -28,12 +27,10 @@ export default function About() {
             atendido com calma, entende cada etapa do tratamento e sai daqui sabendo o que foi feito.
           </p>
           <div className="mt-8">
-            <CtaLink href={site.phone.url}>Ligue {site.phone.display}</CtaLink>
+            <Button arrow href={site.phone.url}>Ligue {site.phone.display}</Button>
           </div>
         </div>
       </div>
-
-      <Marquee text="Seu sorriso, nossa prioridade." />
     </section>
   );
 }
