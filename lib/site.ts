@@ -62,6 +62,16 @@ export const treatments = [
   { id: "cirurgias", title: "Cirurgias", image: "/imagens/Exame.jpg", alt: "Dentista e auxiliar atendendo um paciente", summary: "Extração de siso e outros procedimentos cirúrgicos." },
 ];
 
+// Simulações: os "depois" foram gerados por IA. Trocar por casos reais, com autorização dos pacientes, antes de publicar.
+// Cada `id` tem duas fotos em public/procedimentos: `id`-antes.webp e `id`-depois.webp, com o mesmo enquadramento.
+// `start` é onde a barra começa (% a partir da esquerda), para o problema tratado já aparecer no "antes".
+export const cases = [
+  { id: "lente", title: "Lentes de contato dental", start: 60, before: "Sorriso com espaço entre os dentes da frente", after: "O mesmo sorriso sem o espaço entre os dentes da frente" },
+  { id: "implante", title: "Implante unitário", start: 70, before: "Sorriso com a falta de um dente superior", after: "O mesmo sorriso com o dente superior reposto" },
+  { id: "clareamento", title: "Clareamento", start: 50, before: "Sorriso com dentes amarelados", after: "O mesmo sorriso com dentes mais claros" },
+  { id: "protese", title: "Prótese protocolo", start: 50, before: "Boca sem os dentes superiores", after: "A mesma boca com prótese na arcada superior" },
+];
+
 // Avaliações reais copiadas do Google Maps (dez/2026). Adicione mais conforme quiser.
 export const reviews = [
   {

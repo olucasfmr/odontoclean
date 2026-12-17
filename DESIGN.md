@@ -47,7 +47,7 @@ Definidas em `app/globals.css`.
 
 - [ ] Identidade visual: cores, fontes e logo em alta
 - [ ] Nomes ou logos dos convênios
-- [ ] Fotos de antes e depois, com autorização dos pacientes
+- [ ] Fotos de antes e depois, com autorização dos pacientes (as atuais, em `public/procedimentos`, são simulações: os "depois" foram gerados por IA; ao trocar, rever o título da seção e o aviso "Imagem ilustrativa")
 - [ ] Fotos reais da clínica e da equipe (todas as atuais são ilustrativas)
 - [ ] Horário de sábado
 - [ ] Nome e CRO do responsável técnico

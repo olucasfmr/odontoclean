@@ -34,30 +34,6 @@ export function WhatsAppIcon({ className = "size-5" }) {
   );
 }
 
-const placeholderTones = {
-  light: "bg-brand-mist text-brand-dark/75",
-  gray: "bg-neutral-200 text-neutral-600",
-};
-
-interface PlaceholderProps {
-  label: string;
-  className?: string;
-  tone?: keyof typeof placeholderTones;
-}
-
-// Bloco de imagem provisório: mostra o que deve entrar no lugar.
-export function Placeholder({ label, className = "", tone = "light" }: PlaceholderProps) {
-  return (
-    <div
-      role="img"
-      aria-label={`Imagem provisória: ${label}`}
-      className={`flex items-center justify-center p-4 text-center text-xs font-medium tracking-wide uppercase ${placeholderTones[tone]} ${className}`}
-    >
-      {label}
-    </div>
-  );
-}
-
 interface SectionHeadingProps {
   title: string;
   children?: ReactNode;
@@ -66,7 +42,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, children }: SectionHeadingProps) {
   return (
     <div className="max-w-2xl">
-      <h2 className="text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">{title}</h2>
+      <h2 className="text-3xl leading-tight font-medium tracking-tight text-balance big-text:text-2xl sm:text-4xl">{title}</h2>
       {children && <p className="mt-4 leading-relaxed text-pretty text-neutral-600">{children}</p>}
     </div>
   );
